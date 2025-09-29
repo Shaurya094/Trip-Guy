@@ -18,6 +18,12 @@ jokes = {
 def norm(text):
     return re.sub(r"\s+", " ", text.strip().lower())
 
+def show_help():
+    print (F.MAGENTA + "\nI can: ")
+    print (F.GREEN + "- Suggest travel spots (say 'reccommendation') \n- Offer packing tips (say'packing) \n- Tell a joke (say 'joke')")
+    print (F.CYAN + "Type 'exit' or 'bye' to end.\n")
+
+
 def reccomend():
     print (F.CYAN + "Do you want to go to the beaches, mountains, or cities?")
     preference = input(F.YELLOW + "You: ")
@@ -50,15 +56,10 @@ def packing_tips():
     print (F.GREEN + f"Packing time for {days} days in {location}: ")
     print (F.GREEN + "- Pack lots of clothes. \n- Bring chargers and adapters. \n- Check the weather forcast.")
 
-    def tell_joke():
+def tell_joke():
         print(F.YELLOW + f"{random.choice(jokes)}")
 
-    def show_help():
-        print (F.MAGENTA + "\nI can: ")
-        print (F.GREEN + "- Suggest travel spots (say 'reccommendation') \n- Offer packing tips (say'packing) \n- Tell a joke (say 'joke')")
-        print (F.CYAN + "Type 'exit' or 'bye' to end.\n")
-
-    def chat():
+def chat():
         name = input(F.CYAN + f"Hello! I'm Travel Guy.{F.YELLOW} What's your name?\n")
         print (F.GREEN +f"Nice to meet you, {name}!")
 
@@ -76,3 +77,11 @@ def packing_tips():
                 tell_joke()
             elif "help" in user_input:
                 show_help()
+            elif "exit" in user_input or "bye" in user_input:
+                print(F.CYAN + "Safe Tavels! Bye!")
+                break
+            else:
+                print(F.RED + "Could you say it differently?")
+
+if __name__ == "_main_":
+    chat()
